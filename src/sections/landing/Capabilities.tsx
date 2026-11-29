@@ -39,16 +39,16 @@ function MuleCluster() {
   return (
     <div className="relative mt-4 h-[132px]">
       <svg viewBox="0 0 260 130" className="h-full w-full" aria-hidden>
-        <g stroke="#D6B879" strokeOpacity="0.35" strokeDasharray="3 4">
+        <g stroke="#D7FF5F" strokeOpacity="0.35" strokeDasharray="3 4">
           <line x1="130" y1="62" x2="62" y2="32" />
           <line x1="130" y1="62" x2="198" y2="40" />
           <line x1="130" y1="62" x2="76" y2="100" />
           <line x1="130" y1="62" x2="190" y2="98" />
           <line x1="62" y1="32" x2="198" y2="40" />
         </g>
-        <circle cx="130" cy="62" r="24" fill="#E45D5D" opacity="0.08" />
-        <circle cx="130" cy="62" r="13" fill="#111713" stroke="#E45D5D" />
-        <circle cx="130" cy="62" r="5" fill="#E45D5D" />
+        <circle cx="130" cy="62" r="24" fill="#FF5C7A" opacity="0.08" />
+        <circle cx="130" cy="62" r="13" fill="#0D0C18" stroke="#FF5C7A" />
+        <circle cx="130" cy="62" r="5" fill="#FF5C7A" />
         {[
           { x: 62, y: 32 },
           { x: 198, y: 40 },
@@ -56,8 +56,8 @@ function MuleCluster() {
           { x: 190, y: 98 },
         ].map((node, index) => (
           <g key={index}>
-            <circle cx={node.x} cy={node.y} r="8" fill="#111713" stroke="#D6B879" strokeWidth="1" />
-            <circle cx={node.x} cy={node.y} r="3" fill="#D6B879" opacity="0.8" />
+            <circle cx={node.x} cy={node.y} r="8" fill="#0D0C18" stroke="#D7FF5F" strokeWidth="1" />
+            <circle cx={node.x} cy={node.y} r="3" fill="#D7FF5F" opacity="0.8" />
           </g>
         ))}
       </svg>
@@ -76,15 +76,15 @@ function CorridorTrace() {
         <span>EXIT</span>
       </div>
       <svg viewBox="0 0 300 64" className="mt-1 w-full" aria-hidden>
-        <path d="M8 44 C 70 44, 80 16, 150 16 S 230 46, 292 24" fill="none" stroke="#41CF95" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.7" />
+        <path d="M8 44 C 70 44, 80 16, 150 16 S 230 46, 292 24" fill="none" stroke="#A78BFA" strokeWidth="1.2" strokeDasharray="4 4" opacity="0.7" />
         {[
-          { x: 8, y: 44, c: '#41CF95' },
-          { x: 96, y: 25, c: '#D6B879' },
-          { x: 150, y: 16, c: '#E45D5D' },
-          { x: 232, y: 36, c: '#D6B879' },
-          { x: 292, y: 24, c: '#E45D5D' },
+          { x: 8, y: 44, c: '#A78BFA' },
+          { x: 96, y: 25, c: '#D7FF5F' },
+          { x: 150, y: 16, c: '#FF5C7A' },
+          { x: 232, y: 36, c: '#D7FF5F' },
+          { x: 292, y: 24, c: '#FF5C7A' },
         ].map((node, index) => (
-          <circle key={index} cx={node.x} cy={node.y} r="3.4" fill="#111713" stroke={node.c} strokeWidth="1.4" />
+          <circle key={index} cx={node.x} cy={node.y} r="3.4" fill="#0D0C18" stroke={node.c} strokeWidth="1.4" />
         ))}
       </svg>
       <div className="mt-1 flex items-center justify-between font-mono text-[9.5px] text-mute">

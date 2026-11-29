@@ -18,12 +18,12 @@ import {
 import { cx } from '../../lib/cx'
 
 export const axisTick = {
-  fill: '#6D766F',
+  fill: '#74748C',
   fontSize: 10,
   fontFamily: "'JetBrains Mono', ui-monospace, monospace",
 }
 
-const gridStroke = 'rgb(244 245 240 / 0.055)'
+const gridStroke = 'rgb(245 244 255 / 0.055)'
 
 export type TrendSeries = { key: string; label: string; color: string; dashed?: boolean }
 
@@ -49,13 +49,13 @@ function ChartTooltip({
 }) {
   if (!active || !payload?.length) return null
   return (
-    <div className="min-w-[150px] rounded-[10px] border border-line-strong bg-[#0F1411]/95 px-3 py-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur">
+    <div className="min-w-[150px] rounded-[10px] border border-line-strong bg-[#0B0B14]/95 px-3 py-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.9)] backdrop-blur">
       <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">{label}</p>
       <ul className="space-y-1">
         {payload.map((item) => (
           <li key={String(item.dataKey ?? item.name)} className="flex items-center justify-between gap-4 text-[11.5px]">
             <span className="flex items-center gap-1.5 text-mute">
-              <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: item.color ?? '#16A36A' }} />
+              <span aria-hidden className="size-1.5 rounded-full" style={{ backgroundColor: item.color ?? '#7C5CFF' }} />
               {item.name}
             </span>
             <span className="font-mono tabular text-paper">
@@ -136,7 +136,7 @@ export function TrendChart({
             />
             <Tooltip
               content={<ChartTooltip valueFormatter={valueFormatter} />}
-              cursor={{ stroke: 'rgb(244 245 240 / 0.18)', strokeDasharray: '3 3' }}
+              cursor={{ stroke: 'rgb(245 244 255 / 0.18)', strokeDasharray: '3 3' }}
             />
             {series.map((item) => (
               <Area
@@ -185,7 +185,7 @@ export function LineTrend({
           <CartesianGrid stroke={gridStroke} strokeDasharray="2 4" vertical={false} />
           <XAxis dataKey={xKey} axisLine={false} tickLine={false} tick={axisTick} dy={6} />
           <YAxis axisLine={false} tickLine={false} tick={axisTick} width={50} tickFormatter={yTickFormatter} />
-          <Tooltip content={<ChartTooltip valueFormatter={valueFormatter} />} cursor={{ stroke: 'rgb(244 245 240 / 0.18)' }} />
+          <Tooltip content={<ChartTooltip valueFormatter={valueFormatter} />} cursor={{ stroke: 'rgb(245 244 255 / 0.18)' }} />
           {series.map((item) => (
             <Line
               key={item.key}

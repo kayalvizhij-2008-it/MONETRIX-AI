@@ -69,7 +69,7 @@ export function ScoreRing({
   label?: string
 }) {
   const level = riskLevelFromScore(score)
-  const stroke = level === 'critical' ? '#E45D5D' : level === 'high' ? '#D6B879' : '#16A36A'
+  const stroke = level === 'critical' ? '#FF5C7A' : level === 'high' ? '#D7FF5F' : '#7C5CFF'
   const radius = (size - 8) / 2
   const circumference = 2 * Math.PI * radius
   const offset = circumference - (Math.min(100, score) / 100) * circumference
@@ -77,7 +77,7 @@ export function ScoreRing({
   return (
     <div className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90" aria-hidden>
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgb(244 245 240 / 0.08)" strokeWidth={4} />
+        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="rgb(245 244 255 / 0.08)" strokeWidth={4} />
         <circle
           cx={size / 2}
           cy={size / 2}

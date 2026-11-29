@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Fingerprint, ScanLine, ShieldCheck } from 'lucide-react'
 
-import { NetworkCanvas } from '../../components/NetworkCanvas'
+import { OrbitalCore, Tilt3D } from '../../components/Scene3D'
 import { Button } from '../../components/ui/Button'
 
 const capabilityStats = [
@@ -25,7 +25,7 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[720px] grid-field opacity-70" />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[linear-gradient(to_bottom,transparent_35%,#0B0D0C_92%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[720px] bg-[linear-gradient(to_bottom,transparent_35%,#07070D_92%)]"
       />
 
       <div className="relative mx-auto max-w-[1240px] px-5 sm:px-6">
@@ -50,7 +50,8 @@ export function Hero() {
             >
               See Beyond
               <br />
-              Transactions<span className="text-emerald">.</span>
+              <span className="text-gradient">Transactions</span>
+              <span className="text-gold">.</span>
             </motion.h1>
 
             <motion.p {...rise(0.2)} className="mt-6 max-w-[480px] text-[15px] leading-7 text-mute">
@@ -86,7 +87,8 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <div className="relative overflow-hidden rounded-[26px] border border-line-strong bg-[radial-gradient(ellipse_at_50%_30%,#12251B_0%,#0B0D0C_70%)] shadow-[0_60px_140px_-60px_rgb(0_0_0/1)]">
+            <Tilt3D max={6} className="relative">
+            <div className="relative overflow-hidden rounded-[26px] border border-line-strong bg-[radial-gradient(ellipse_at_50%_30%,#171238_0%,#07070D_70%)] shadow-[0_60px_140px_-60px_rgb(0_0_0/1)]">
               <div className="flex items-center justify-between border-b border-line px-4 py-3">
                 <div className="flex items-center gap-2">
                   <span aria-hidden className="size-1.5 animate-blink rounded-full bg-emerald" />
@@ -96,10 +98,10 @@ export function Hero() {
               </div>
 
               <div className="relative h-[360px] sm:h-[420px] lg:h-[452px]">
-                <NetworkCanvas className="absolute inset-0 h-full w-full" />
+                <OrbitalCore className="absolute inset-0 h-full w-full" />
                 <p className="sr-only">
-                  A rotating three-dimensional network of transaction nodes connected by flowing payment links, with
-                  highlighted high-value exit nodes.
+                  A rotating three-dimensional signal core: orbital rings carrying transaction nodes around a glowing
+                  network sphere, with risk drivers floating at different depths.
                 </p>
 
                 <div className="pointer-events-none absolute left-4 top-4">
@@ -123,7 +125,7 @@ export function Hero() {
                       </span>
                     </div>
                   </div>
-                  <div className="rounded-[10px] border border-alert/25 bg-[#180F0F]/90 px-3 py-2 backdrop-blur">
+                  <div className="rounded-[10px] border border-alert/25 bg-[#1C0E18]/90 px-3 py-2 backdrop-blur">
                     <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-alert-soft/80">Layering detected</p>
                     <p className="mt-0.5 font-mono text-[11px] text-paper">
                       risk 94 <span className="text-faint">·</span> 4 hops
@@ -145,6 +147,7 @@ export function Hero() {
                 ))}
               </div>
             </div>
+            </Tilt3D>
 
             <div className="pointer-events-none absolute -left-3 top-1/3 hidden rounded-[10px] border border-line bg-surface/90 px-3 py-2 shadow-xl backdrop-blur xl:block">
               <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">Pass-through</p>

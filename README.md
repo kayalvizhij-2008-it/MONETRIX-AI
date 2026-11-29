@@ -62,19 +62,22 @@ A cohesive dark identity is defined once in `src/styles.css` as Tailwind v4 them
 
 | Token | Value | Use |
 |---|---|---|
-| Obsidian | `#0B0D0C` | Canvas |
-| Deep charcoal | `#141916` | Panels |
-| Forest | `#153B2B` | Structure and depth |
-| Emerald | `#16A36A` | Active states, positive metrics, signals |
-| Champagne gold | `#D6B879` | Premium highlights, sparingly |
-| Soft white | `#F4F5F0` | Primary text |
-| Muted grey | `#929B95` | Secondary text |
-| Alert red | `#E45D5D` | Critical risk and destructive intent |
+| Obsidian violet | `#07070D` | Canvas |
+| Ink panel | `#0B0B14` | Panels |
+| Deep indigo | `#1A1440` | Structure and depth |
+| Electric violet | `#7C5CFF` | Active states, positive metrics, signals |
+| Acid lime | `#D7FF5F` | Premium highlights, sparingly |
+| Cyan | `#3DDCFF` | Depth, secondary data |
+| Soft white | `#F5F4FF` | Primary text |
+| Muted lavender-grey | `#A0A0B8` | Secondary text |
+| Rose | `#FF5C7A` | Critical risk and destructive intent |
 
 Typography: **Sora** for display, **Inter** for body, **JetBrains Mono** for financial
-figures and identifiers. Blue is deliberately absent as a theme colour. All monetary
-values pass through `src/lib/format.ts` so currency, counts and percentages stay
-consistent.
+figures and identifiers. Motion is layered: a CSS-3D orbital signal core (three rings
+turning on separate axes, a glowing sphere and depth-offset chips) plus pointer-driven
+3D tilt with a glare highlight on the hero panel and capability cards. Every 3D effect
+decays to a static frame under `prefers-reduced-motion`. All monetary values pass through
+`src/lib/format.ts` so currency, counts and percentages stay consistent.
 
 ## Technology stack
 

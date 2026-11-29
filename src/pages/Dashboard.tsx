@@ -183,7 +183,7 @@ export function Dashboard() {
             <TrendChart
               data={activity.map((point) => ({ ...point, transactions: point.transactions })) as unknown as Array<Record<string, string | number>>}
               xKey="day"
-              series={[{ key: 'transactions', label: 'Transactions monitored', color: '#16A36A' }]}
+              series={[{ key: 'transactions', label: 'Transactions monitored', color: '#7C5CFF' }]}
               height={248}
               yTickFormatter={moneyCompact}
               valueFormatter={(value) => num(value)}
@@ -253,8 +253,8 @@ export function Dashboard() {
               data={fraudTrend as unknown as Array<Record<string, string | number>>}
               xKey="week"
               series={[
-                { key: 'detected', label: 'Detected', color: '#16A36A' },
-                { key: 'prevented', label: 'Prevented', color: '#D6B879' },
+                { key: 'detected', label: 'Detected', color: '#7C5CFF' },
+                { key: 'prevented', label: 'Prevented', color: '#D7FF5F' },
               ]}
               height={210}
               showLegend={false}

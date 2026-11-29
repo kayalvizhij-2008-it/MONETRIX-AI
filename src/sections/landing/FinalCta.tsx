@@ -8,7 +8,7 @@ export function FinalCta() {
   return (
     <Section className="pb-24">
       <Reveal>
-        <div className="depth relative overflow-hidden rounded-[24px] border border-line-strong bg-[radial-gradient(ellipse_at_18%_0%,#1B4A35_0%,#101713_46%,#0B0D0C_100%)] px-6 py-12 sm:px-12 sm:py-16">
+        <div className="depth relative overflow-hidden rounded-[24px] border border-line-strong bg-[radial-gradient(ellipse_at_18%_0%,#241B5C_0%,#0D0C18_46%,#07070D_100%)] px-6 py-12 sm:px-12 sm:py-16">
           <div aria-hidden className="pointer-events-none absolute inset-0 dot-field opacity-30" />
           <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 size-72 rounded-full border border-emerald/10" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 right-10 size-80 rounded-full border border-gold/[0.07]" />

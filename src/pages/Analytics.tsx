@@ -157,8 +157,8 @@ export function Analytics() {
               data={trend as unknown as Array<Record<string, string | number>>}
               xKey="week"
               series={[
-                { key: 'detected', label: 'Detected', color: '#16A36A' },
-                { key: 'prevented', label: 'Prevented', color: '#D6B879' },
+                { key: 'detected', label: 'Detected', color: '#7C5CFF' },
+                { key: 'prevented', label: 'Prevented', color: '#D7FF5F' },
               ]}
               height={250}
               valueFormatter={(value) => num(value)}

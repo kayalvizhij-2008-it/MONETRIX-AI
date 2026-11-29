@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   outline: 'border border-line bg-transparent text-paper hover:bg-paper/5 hover:border-line-strong',
   ghost: 'text-mute hover:text-paper hover:bg-paper/5',
   danger: 'border border-alert/35 bg-alert/10 text-alert-soft hover:bg-alert/20',
-  gold: 'bg-gold text-ink hover:bg-[#e3c88e]',
+  gold: 'bg-gold text-ink hover:bg-[#E6FF9B]',
 }
 
 const sizes: Record<Size, string> = {

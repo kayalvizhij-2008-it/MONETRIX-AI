@@ -1,33 +1,36 @@
 @import 'tailwindcss';
 
 /*
-  MONETRIX design tokens.
-  Obsidian canvas, charcoal panels, forest structure, emerald for signal and
-  positive states, champagne gold used sparingly for premium accents only.
+  MONETRIX design tokens — 2026 "electric obsidian" palette.
+  Near-black violet canvas, deep indigo structure, electric violet for signal
+  and positive states, acid lime for premium accents, cyan for depth and
+  secondary data, rose for risk.
 */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Roboto Mono', monospace;
 
-  --color-ink: #0b0d0c;
-  --color-panel: #0f1411;
-  --color-surface: #141916;
-  --color-raised: #1a211c;
-  --color-forest: #153b2b;
-  --color-forest-soft: #1b4a35;
-  --color-emerald: #16a36a;
-  --color-emerald-bright: #41cf95;
-  --color-emerald-dim: #0e6a45;
-  --color-gold: #d6b879;
-  --color-gold-dim: #8b7546;
-  --color-paper: #f4f5f0;
-  --color-mute: #929b95;
-  --color-faint: #6d766f;
-  --color-alert: #e45d5d;
-  --color-alert-soft: #f0a3a3;
-  --color-line: rgb(244 245 240 / 0.08);
-  --color-line-strong: rgb(244 245 240 / 0.16);
+  --color-ink: #07070d;
+  --color-panel: #0b0b14;
+  --color-surface: #11111d;
+  --color-raised: #181827;
+  --color-forest: #1a1440;
+  --color-forest-soft: #241b5c;
+  --color-emerald: #7c5cff;
+  --color-emerald-bright: #a78bfa;
+  --color-emerald-dim: #4c3aa8;
+  --color-cyan: #3ddcff;
+  --color-cyan-dim: #1d7f96;
+  --color-gold: #d7ff5f;
+  --color-gold-dim: #8a9e3e;
+  --color-paper: #f5f4ff;
+  --color-mute: #a0a0b8;
+  --color-faint: #74748c;
+  --color-alert: #ff5c7a;
+  --color-alert-soft: #ffa3b4;
+  --color-line: rgb(245 244 255 / 0.09);
+  --color-line-strong: rgb(245 244 255 / 0.17);
 
   --radius-control: 10px;
   --radius-panel: 18px;
@@ -47,8 +50,8 @@
     50% { transform: translateY(-10px); }
   }
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(22 163 106 / 0.45); }
-    70%, 100% { box-shadow: 0 0 0 9px rgb(22 163 106 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(124 92 255 / 0.5); }
+    70%, 100% { box-shadow: 0 0 0 9px rgb(124 92 255 / 0); }
   }
   @keyframes sweep {
     0% { transform: translateX(-130%); }
@@ -89,7 +92,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: rgb(22 163 106 / 0.35);
+    background: rgb(124 92 255 / 0.4);
     color: var(--color-paper);
   }
   button, input, select, textarea {
@@ -98,7 +101,7 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid rgb(65 207 149 / 0.75);
+    outline: 2px solid rgb(167 139 250 / 0.8);
     outline-offset: 2px;
   }
   ::-webkit-scrollbar {
@@ -109,12 +112,12 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgb(244 245 240 / 0.12);
+    background: rgb(245 244 255 / 0.13);
     border-radius: 999px;
     border: 3px solid var(--color-ink);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgb(244 245 240 / 0.2);
+    background: rgb(245 244 255 / 0.22);
   }
   input[type='search']::-webkit-search-cancel-button {
     appearance: none;
@@ -139,14 +142,14 @@
     pointer-events: none;
     box-shadow:
       inset 0 0 0 1px var(--depth-edge, var(--color-line)),
-      inset 0 1px 0 var(--depth-highlight, rgb(244 245 240 / 0.06));
+      inset 0 1px 0 var(--depth-highlight, rgb(245 244 255 / 0.08));
   }
 }
 
 @utility glass {
-  background-color: rgb(20 25 22 / 0.72);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background-color: rgb(17 17 29 / 0.72);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
 }
 
 @utility tabular {
@@ -165,23 +168,31 @@
 /* Faint engineering grid used behind hero and app headers. */
 @utility grid-field {
   background-image:
-    linear-gradient(to right, rgb(244 245 240 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(244 245 240 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgb(245 244 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(245 244 255 / 0.045) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 75% 70% at 50% 20%, #000 25%, transparent 100%);
 }
 
 @utility dot-field {
-  background-image: radial-gradient(rgb(244 245 240 / 0.1) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(245 244 255 / 0.1) 1px, transparent 1px);
   background-size: 20px 20px;
   mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, #000 15%, transparent 78%);
 }
 
-/* Emerald wash from the top of a section. */
+/* Violet-to-cyan wash from the top of a section. */
 @utility aurora {
   background:
-    radial-gradient(ellipse 55% 45% at 50% -8%, rgb(22 163 106 / 0.22), transparent 70%),
-    radial-gradient(ellipse 40% 35% at 86% 10%, rgb(214 184 121 / 0.08), transparent 70%);
+    radial-gradient(ellipse 50% 45% at 42% -6%, rgb(124 92 255 / 0.3), transparent 70%),
+    radial-gradient(ellipse 42% 38% at 82% 4%, rgb(61 220 255 / 0.14), transparent 72%),
+    radial-gradient(ellipse 36% 30% at 10% 30%, rgb(215 255 95 / 0.07), transparent 72%);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(104deg, #f5f4ff 0%, #a78bfa 42%, #7c5cff 66%, #3ddcff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @utility no-scrollbar {
@@ -195,4 +206,174 @@
   .motion-safe-only {
     display: none;
   }
+}
+
+/* ── 3D scene primitives ─────────────────────────────────────────────
+   A CSS-3D orbital core: tilted elliptical rings with travelling signal
+   nodes, a glowing sphere and chips floating on separate Z planes.
+   Pointer-driven tilt lives in components/Scene3D.tsx. */
+
+.scene-3d {
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+
+.scene-3d__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: scene-drift 26s ease-in-out infinite;
+}
+
+@keyframes scene-drift {
+  0%, 100% { transform: rotateX(9deg) rotateY(-7deg); }
+  50% { transform: rotateX(15deg) rotateY(7deg); }
+}
+
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.orbit-ring--a {
+  inset: 3%;
+  border: 1px solid rgb(167 139 250 / 0.3);
+  box-shadow: 0 0 34px rgb(124 92 255 / 0.12);
+  animation: orbit-a 24s linear infinite;
+}
+.orbit-ring--b {
+  inset: 15%;
+  border: 1px dashed rgb(61 220 255 / 0.28);
+  animation: orbit-b 17s linear infinite reverse;
+}
+.orbit-ring--c {
+  inset: 27%;
+  border: 1px solid rgb(215 255 95 / 0.22);
+  animation: orbit-c 32s linear infinite;
+}
+
+@keyframes orbit-a {
+  from { transform: rotateX(74deg) rotateZ(0deg); }
+  to { transform: rotateX(74deg) rotateZ(360deg); }
+}
+@keyframes orbit-b {
+  from { transform: rotateX(62deg) rotateY(14deg) rotateZ(0deg); }
+  to { transform: rotateX(62deg) rotateY(14deg) rotateZ(360deg); }
+}
+@keyframes orbit-c {
+  from { transform: rotateX(83deg) rotateZ(0deg); }
+  to { transform: rotateX(83deg) rotateZ(360deg); }
+}
+
+.orbit-node {
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-emerald-bright);
+  box-shadow: 0 0 12px 2px rgb(124 92 255 / 0.8);
+}
+.orbit-ring--b .orbit-node {
+  background: var(--color-cyan);
+  box-shadow: 0 0 12px 2px rgb(61 220 255 / 0.7);
+}
+.orbit-ring--c .orbit-node {
+  background: var(--color-gold);
+  box-shadow: 0 0 12px 2px rgb(215 255 95 / 0.6);
+}
+
+.core-sphere {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(132px, 42%, 208px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 32% 26%, #d3c7ff 0%, #8b6bff 26%, #5b3fe0 52%, #241b5c 78%, #0d0a22 100%);
+  box-shadow:
+    0 0 70px rgb(124 92 255 / 0.45),
+    0 0 150px rgb(61 220 255 / 0.12),
+    inset -16px -22px 54px rgb(0 0 0 / 0.6),
+    inset 8px 10px 30px rgb(255 255 255 / 0.14);
+  animation: core-pulse 9s ease-in-out infinite;
+  transform: translateZ(18px);
+}
+
+.core-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(to right, rgb(245 244 255 / 0.16) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(to bottom, rgb(245 244 255 / 0.16) 0 1px, transparent 1px 16px);
+  mask-image: radial-gradient(circle at 50% 50%, #000 35%, transparent 78%);
+  opacity: 0.55;
+}
+
+.core-scan {
+  position: absolute;
+  inset-inline: -10%;
+  height: 26%;
+  background: linear-gradient(to bottom, transparent, rgb(61 220 255 / 0.55), transparent);
+  filter: blur(3px);
+  animation: core-scan 4.6s ease-in-out infinite;
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: translateZ(18px) scale(1); }
+  50% { transform: translateZ(18px) scale(1.035); }
+}
+@keyframes core-scan {
+  0% { top: -30%; opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { top: 105%; opacity: 0; }
+}
+
+.float-chip {
+  position: absolute;
+  left: var(--chip-x, 8%);
+  top: var(--chip-y, 18%);
+  transform: translate3d(0, 0, var(--chip-z, 48px));
+  animation: chip-float 8s ease-in-out infinite;
+  animation-delay: var(--chip-delay, 0s);
+  will-change: transform;
+}
+
+@keyframes chip-float {
+  0%, 100% { transform: translate3d(0, 0, var(--chip-z, 48px)); }
+  50% { transform: translate3d(0, -9px, var(--chip-z, 48px)); }
+}
+
+/* Pointer tilt container used by Tilt3D. */
+.tilt-scene {
+  perspective: 1300px;
+  perspective-origin: 50% 50%;
+}
+.tilt-scene__inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 400ms ease;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 0%),
+    rgb(167 139 250 / 0.22),
+    rgb(61 220 255 / 0.07) 38%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+.tilt-scene:hover .tilt-glare {
+  opacity: 1;
 }

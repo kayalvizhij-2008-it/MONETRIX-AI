@@ -55,18 +55,18 @@ export function GeoGlobe({
       <svg viewBox="0 0 320 320" className="w-full" role="img" aria-label="Risk corridors plotted on a globe">
         <defs>
           <radialGradient id="globe-shade" cx="38%" cy="32%">
-            <stop offset="0%" stopColor="#1B4A35" stopOpacity={0.55} />
-            <stop offset="62%" stopColor="#0F2419" stopOpacity={0.35} />
-            <stop offset="100%" stopColor="#0B0D0C" stopOpacity={0} />
+            <stop offset="0%" stopColor="#241B5C" stopOpacity={0.55} />
+            <stop offset="62%" stopColor="#120E2A" stopOpacity={0.35} />
+            <stop offset="100%" stopColor="#07070D" stopOpacity={0} />
           </radialGradient>
           <radialGradient id="globe-glow" cx="50%" cy="50%">
-            <stop offset="70%" stopColor="#16A36A" stopOpacity={0} />
-            <stop offset="100%" stopColor="#16A36A" stopOpacity={0.12} />
+            <stop offset="70%" stopColor="#7C5CFF" stopOpacity={0} />
+            <stop offset="100%" stopColor="#7C5CFF" stopOpacity={0.12} />
           </radialGradient>
         </defs>
 
         <circle cx={CENTRE} cy={CENTRE} r={RADIUS + 10} fill="url(#globe-glow)" />
-        <circle cx={CENTRE} cy={CENTRE} r={RADIUS} fill="url(#globe-shade)" stroke="rgb(65 207 149 / 0.22)" strokeWidth={0.8} />
+        <circle cx={CENTRE} cy={CENTRE} r={RADIUS} fill="url(#globe-shade)" stroke="rgb(167 139 250 / 0.22)" strokeWidth={0.8} />
 
         {dots.map((dot) => (
           <circle
@@ -74,7 +74,7 @@ export function GeoGlobe({
             cx={dot.x}
             cy={dot.y}
             r={dot.emphasis ? 0.95 : 0.65}
-            fill="#41CF95"
+            fill="#A78BFA"
             opacity={dot.emphasis ? 0.24 + dot.z * 0.3 : 0.1 + dot.z * 0.18}
           />
         ))}
@@ -82,7 +82,7 @@ export function GeoGlobe({
         {[-60, -30, 0, 30, 60].map((lat) => {
           const y = CENTRE - Math.sin((lat * Math.PI) / 180) * RADIUS
           const rx = Math.cos((lat * Math.PI) / 180) * RADIUS
-          return <ellipse key={lat} cx={CENTRE} cy={y} rx={rx} ry={Math.max(1.5, rx * 0.06)} fill="none" stroke="rgb(244 245 240 / 0.05)" strokeWidth={0.7} />
+          return <ellipse key={lat} cx={CENTRE} cy={y} rx={rx} ry={Math.max(1.5, rx * 0.06)} fill="none" stroke="rgb(245 244 255 / 0.05)" strokeWidth={0.7} />
         })}
 
         {visible.map(({ region, point }, index) => {
@@ -95,7 +95,7 @@ export function GeoGlobe({
               key={`arc-${region.id}`}
               d={`M ${point.x} ${point.y} Q ${midX} ${midY} ${next.point.x} ${next.point.y}`}
               fill="none"
-              stroke="rgb(214 184 121 / 0.28)"
+              stroke="rgb(215 255 95 / 0.28)"
               strokeWidth={0.7}
               strokeDasharray="2 3"
             />
@@ -104,7 +104,7 @@ export function GeoGlobe({
 
         {visible.map(({ region, point }) => {
           const highlighted = active === region.id
-          const colour = region.trend > 8 ? '#E45D5D' : region.trend > 0 ? '#D6B879' : '#41CF95'
+          const colour = region.trend > 8 ? '#FF5C7A' : region.trend > 0 ? '#D7FF5F' : '#A78BFA'
           return (
             <g
               key={region.id}
@@ -123,8 +123,8 @@ export function GeoGlobe({
               <circle cx={point.x} cy={point.y} r={highlighted ? 8 : 6} fill="none" stroke={colour} strokeOpacity={0.5} strokeWidth={0.8} />
               {highlighted ? (
                 <g>
-                  <rect x={point.x - 46} y={point.y - 34} width={92} height={20} rx={5} fill="#0B0D0C" stroke="rgb(244 245 240 / 0.14)" />
-                  <text x={point.x} y={point.y - 20} textAnchor="middle" fontSize={8} fill="#F4F5F0" fontFamily="'JetBrains Mono', monospace">
+                  <rect x={point.x - 46} y={point.y - 34} width={92} height={20} rx={5} fill="#07070D" stroke="rgb(245 244 255 / 0.14)" />
+                  <text x={point.x} y={point.y - 20} textAnchor="middle" fontSize={8} fill="#F5F4FF" fontFamily="'JetBrains Mono', monospace">
                     {region.code} · {region.signals} signals
                   </text>
                 </g>

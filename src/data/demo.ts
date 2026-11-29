@@ -1158,10 +1158,10 @@ export const fraudTrend = [
 ]
 
 export const riskDistribution = [
-  { level: 'Critical', value: 84, color: '#E45D5D' },
-  { level: 'High', value: 312, color: '#D6B879' },
-  { level: 'Medium', value: 688, color: '#16A36A' },
-  { level: 'Low', value: 9_140, color: '#4F5A52' },
+  { level: 'Critical', value: 84, color: '#FF5C7A' },
+  { level: 'High', value: 312, color: '#D7FF5F' },
+  { level: 'Medium', value: 688, color: '#7C5CFF' },
+  { level: 'Low', value: 9_140, color: '#45455C' },
 ]
 
 export const typologies = [

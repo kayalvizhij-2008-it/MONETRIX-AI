@@ -543,7 +543,7 @@ export function Complaints() {
                 type="checkbox"
                 checked={form.acknowledgement}
                 onChange={(event) => update('acknowledgement', event.target.checked)}
-                className="mt-0.5 size-3.5 accent-[#16A36A]"
+                className="mt-0.5 size-3.5 accent-[#7C5CFF]"
               />
               <span className="text-[10.5px] leading-4 text-mute">
                 I understand this is a frontend prototype: the complaint is captured in local state only, no report is

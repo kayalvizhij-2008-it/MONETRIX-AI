@@ -14,7 +14,7 @@ function Sparkline({ values, positive = true }: { values: number[]; positive?: b
     const y = 30 - ((value - min) / span) * 26
     return `${x},${y}`
   })
-  const stroke = positive ? '#16A36A' : '#E45D5D'
+  const stroke = positive ? '#7C5CFF' : '#FF5C7A'
   return (
     <svg viewBox="0 0 100 32" preserveAspectRatio="none" className="h-9 w-full" aria-hidden>
       <defs>

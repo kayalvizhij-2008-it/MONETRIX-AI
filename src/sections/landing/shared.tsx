@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 
 import { Reveal } from '../../components/Reveal'
+import { Tilt3D } from '../../components/Scene3D'
 import { cx } from '../../lib/cx'
 
 export function Section({
@@ -61,12 +62,14 @@ export function BentoCard({
   return (
     <div
       className={cx(
-        'depth relative overflow-hidden rounded-[18px] border border-line bg-surface/40 p-5 transition-colors duration-300',
-        interactive && 'hover:border-emerald/25 hover:bg-surface/60',
+        'depth group relative overflow-hidden rounded-[18px] border border-line bg-surface/40 p-5 transition-colors duration-300',
+        interactive && 'hover:border-emerald/35 hover:bg-surface/60',
         className,
       )}
     >
-      {children}
+      <Tilt3D max={interactive ? 3.5 : 0} glare={interactive} className="h-full">
+        {children}
+      </Tilt3D>
     </div>
   )
 }
