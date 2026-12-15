@@ -383,7 +383,7 @@ export function ActionsPage() {
           </div>
         }
       >
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <div className="rounded-[10px] border border-line bg-ink/50 p-3">
             <p className="text-[10px] uppercase tracking-[0.1em] text-faint">Proposal rationale</p>
             <p className="mt-1.5 text-[11.5px] leading-5 text-mute">{decision?.action.rationale}</p>

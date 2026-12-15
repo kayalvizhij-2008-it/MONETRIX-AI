@@ -198,7 +198,7 @@ export function MuleRadar() {
           </div>
         </Panel>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <Panel>
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line p-5">
               <div className="flex items-center gap-4">

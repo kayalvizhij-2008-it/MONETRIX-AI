@@ -202,7 +202,7 @@ export function Audit() {
           </div>
         </Panel>
 
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <Panel>
             <PanelHeader title="Chain integrity" subtitle="Head-to-tail verification" />
             <div className="p-4">
