@@ -269,7 +269,7 @@ export function Investigations() {
 
             <div className="p-5">
               {tab === 'overview' ? (
-                <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
                   <div>
                     <h3 className="text-[11px] font-medium uppercase tracking-[0.1em] text-faint">Case summary</h3>
                     <p className="mt-2 text-[12.5px] leading-6 text-mute">{selected.summary}</p>
@@ -338,7 +338,7 @@ export function Investigations() {
 
               {tab === 'accounts' ? (
                 linkedAccounts.length ? (
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {linkedAccounts.map((account) => (
                       <div key={account.id} className="rounded-[11px] border border-line bg-surface/40 p-3.5">
                         <div className="flex items-start justify-between gap-2">
@@ -405,7 +405,7 @@ export function Investigations() {
               ) : null}
 
               {tab === 'notes' ? (
-                <div className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+                <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_0.9fr]">
                   <div>
                     {caseNotes.length ? (
                       <ul className="space-y-3">
@@ -465,7 +465,7 @@ export function Investigations() {
               subtitle="Status changes and proposed actions are separated from approval."
               action={<Badge tone="gold">Officer approval required</Badge>}
             />
-            <div className="grid gap-3 p-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 p-4 sm:grid-cols-3">
               <div className="rounded-[10px] border border-line bg-ink/40 p-3">
                 <p className="text-[9.5px] uppercase tracking-[0.1em] text-faint">Current status</p>
                 <p className="mt-1 text-[12px] text-paper">{selected.status}</p>
