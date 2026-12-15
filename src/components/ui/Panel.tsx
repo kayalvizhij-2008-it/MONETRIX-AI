@@ -11,8 +11,8 @@ export function Panel({
   return (
     <div
       className={cx(
-        'depth relative rounded-[18px] border border-line bg-surface/55',
-        inset && 'bg-ink/40',
+        'depth relative rounded-[18px] border border-line bg-surface/90',
+        inset && 'bg-ink/80',
         className,
       )}
       {...rest}
