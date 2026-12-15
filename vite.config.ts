@@ -9,9 +9,11 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Keep vendor code in its own chunks so no single chunk crosses the size warning.
+        // Keep browser vendor code in its own chunks so no single chunk crosses
+        // the size warning. The Worker only uses Hono and must stay one file.
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined
+          if (/node_modules[\\/]hono[\\/]/.test(id)) return undefined
           if (id.includes('motion') || id.includes('framer')) return 'motion'
           if (id.includes('lucide')) return 'icons'
           if (id.includes('react') || id.includes('scheduler')) return 'react'
