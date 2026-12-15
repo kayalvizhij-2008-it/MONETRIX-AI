@@ -26,7 +26,7 @@
   --color-gold-dim: #8a9e3e;
   --color-paper: #f5f4ff;
   --color-mute: #a0a0b8;
-  --color-faint: #74748c;
+  --color-faint: #8c8ca6;
   --color-alert: #ff5c7a;
   --color-alert-soft: #ffa3b4;
   --color-line: rgb(245 244 255 / 0.09);
@@ -225,6 +225,18 @@
   animation: scene-drift 26s ease-in-out infinite;
 }
 
+/* Keeps the rings, sphere and chips clustered on wide panels instead of
+   stretching them across the full hero width. */
+.scene-3d__frame {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: min(100%, 560px);
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+}
+
 @keyframes scene-drift {
   0%, 100% { transform: rotateX(9deg) rotateY(-7deg); }
   50% { transform: rotateX(15deg) rotateY(7deg); }
@@ -237,34 +249,48 @@
   will-change: transform;
 }
 
+/* Ring angles stay below ~62deg: the stage drift adds another 9-15deg of
+   rotateX, so steeper rings collapse into flat lines. */
 .orbit-ring--a {
-  inset: 3%;
-  border: 1px solid rgb(167 139 250 / 0.3);
-  box-shadow: 0 0 34px rgb(124 92 255 / 0.12);
+  inset: 0;
+  margin: auto;
+  width: min(64%, 400px);
+  max-height: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(167 139 250 / 0.36);
+  box-shadow: 0 0 34px rgb(124 92 255 / 0.16);
   animation: orbit-a 24s linear infinite;
 }
 .orbit-ring--b {
-  inset: 15%;
-  border: 1px dashed rgb(61 220 255 / 0.28);
+  inset: 0;
+  margin: auto;
+  width: min(55%, 325px);
+  max-height: 100%;
+  aspect-ratio: 1;
+  border: 1px dashed rgb(61 220 255 / 0.4);
   animation: orbit-b 17s linear infinite reverse;
 }
 .orbit-ring--c {
-  inset: 27%;
-  border: 1px solid rgb(215 255 95 / 0.22);
+  inset: 0;
+  margin: auto;
+  width: min(68%, 410px);
+  max-height: 100%;
+  aspect-ratio: 1;
+  border: 1px solid rgb(215 255 95 / 0.34);
   animation: orbit-c 32s linear infinite;
 }
 
 @keyframes orbit-a {
-  from { transform: rotateX(74deg) rotateZ(0deg); }
-  to { transform: rotateX(74deg) rotateZ(360deg); }
+  from { transform: rotateX(52deg) rotateZ(0deg); }
+  to { transform: rotateX(52deg) rotateZ(360deg); }
 }
 @keyframes orbit-b {
-  from { transform: rotateX(62deg) rotateY(14deg) rotateZ(0deg); }
-  to { transform: rotateX(62deg) rotateY(14deg) rotateZ(360deg); }
+  from { transform: rotateX(44deg) rotateY(12deg) rotateZ(0deg); }
+  to { transform: rotateX(44deg) rotateY(12deg) rotateZ(360deg); }
 }
 @keyframes orbit-c {
-  from { transform: rotateX(83deg) rotateZ(0deg); }
-  to { transform: rotateX(83deg) rotateZ(360deg); }
+  from { transform: rotateX(60deg) rotateZ(0deg); }
+  to { transform: rotateX(60deg) rotateZ(360deg); }
 }
 
 .orbit-node {
@@ -290,7 +316,7 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  width: clamp(132px, 42%, 208px);
+  width: clamp(132px, 40%, 208px);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
@@ -343,6 +369,14 @@
   animation: chip-float 8s ease-in-out infinite;
   animation-delay: var(--chip-delay, 0s);
   will-change: transform;
+}
+.float-chip--right {
+  left: auto;
+  right: var(--chip-x, 2%);
+}
+.float-chip--bottom {
+  top: auto;
+  bottom: var(--chip-y, 21%);
 }
 
 @keyframes chip-float {

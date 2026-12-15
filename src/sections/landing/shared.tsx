@@ -67,7 +67,7 @@ export function BentoCard({
         className,
       )}
     >
-      <Tilt3D max={interactive ? 3.5 : 0} glare={interactive} className="h-full">
+      <Tilt3D max={interactive ? 3.5 : 0} glare={interactive} radius={14} className="h-full">
         {children}
       </Tilt3D>
     </div>

@@ -18,7 +18,7 @@ import {
 import { cx } from '../../lib/cx'
 
 export const axisTick = {
-  fill: '#74748C',
+  fill: '#8C8CA6',
   fontSize: 10,
   fontFamily: "'JetBrains Mono', ui-monospace, monospace",
 }

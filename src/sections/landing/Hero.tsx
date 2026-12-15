@@ -87,7 +87,7 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="relative"
           >
-            <Tilt3D max={6} className="relative">
+            <Tilt3D max={5} radius={26} className="relative">
             <div className="relative overflow-hidden rounded-[26px] border border-line-strong bg-[radial-gradient(ellipse_at_50%_30%,#171238_0%,#07070D_70%)] shadow-[0_60px_140px_-60px_rgb(0_0_0/1)]">
               <div className="flex items-center justify-between border-b border-line px-4 py-3">
                 <div className="flex items-center gap-2">
@@ -149,10 +149,6 @@ export function Hero() {
             </div>
             </Tilt3D>
 
-            <div className="pointer-events-none absolute -left-3 top-1/3 hidden rounded-[10px] border border-line bg-surface/90 px-3 py-2 shadow-xl backdrop-blur xl:block">
-              <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-faint">Pass-through</p>
-              <p className="font-mono text-[13px] text-gold">96.2%</p>
-            </div>
           </motion.div>
         </div>
 

@@ -13,9 +13,9 @@ const kindColor: Record<GraphNode['kind'], string> = {
   origin: '#A78BFA',
   mule: '#FF5C7A',
   beneficiary: '#D7FF5F',
-  vasp: '#D7FF5F',
+  vasp: '#3DDCFF',
   merchant: '#A0A0B8',
-  bank: '#45455C',
+  bank: '#5E5E7C',
 }
 
 const kindRadius: Record<GraphNode['kind'], number> = {
@@ -263,6 +263,7 @@ export function TransactionGraph({
           <LegendDot color="#A78BFA" label="Origin" />
           <LegendDot color="#FF5C7A" label="Mule" />
           <LegendDot color="#D7FF5F" label="Exit node" />
+          <LegendDot color="#3DDCFF" label="VASP" />
           <LegendDot color="#A0A0B8" label="Neutral" />
         </div>
       </div>

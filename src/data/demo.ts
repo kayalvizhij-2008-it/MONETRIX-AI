@@ -1161,7 +1161,7 @@ export const riskDistribution = [
   { level: 'Critical', value: 84, color: '#FF5C7A' },
   { level: 'High', value: 312, color: '#D7FF5F' },
   { level: 'Medium', value: 688, color: '#7C5CFF' },
-  { level: 'Low', value: 9_140, color: '#45455C' },
+  { level: 'Low', value: 9_140, color: '#5E5E7C' },
 ]
 
 export const typologies = [

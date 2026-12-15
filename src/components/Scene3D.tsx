@@ -15,6 +15,7 @@ export function Tilt3D({
   max = 7,
   lift = 0,
   glare = true,
+  radius = 0,
 }: {
   children: ReactNode
   className?: string
@@ -23,6 +24,8 @@ export function Tilt3D({
   /** Extra Z translation of the tilted plane in pixels. */
   lift?: number
   glare?: boolean
+  /** Corner radius of the glare sheen, so it follows the panel shape. */
+  radius?: number
 }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
@@ -41,7 +44,7 @@ export function Tilt3D({
       ref={ref}
       className={cx('tilt-scene', className)}
       onPointerMove={(event) => {
-        if (reduce) return
+        if (reduce || event.pointerType === 'touch') return
         const rect = ref.current?.getBoundingClientRect()
         if (!rect) return
         const px = (event.clientX - rect.left) / rect.width
@@ -60,17 +63,34 @@ export function Tilt3D({
       >
         {children}
         {glare ? (
-          <motion.span aria-hidden className="tilt-glare" style={{ '--glare-x': glareX, '--glare-y': glareY } as CSSProperties} />
+          <motion.span
+            aria-hidden
+            className="tilt-glare"
+            style={{ '--glare-x': glareX, '--glare-y': glareY, borderRadius: radius || undefined } as CSSProperties}
+          />
         ) : null}
       </motion.div>
     </div>
   )
 }
 
-const chips = [
-  { x: '4%', y: '15%', z: 70, delay: 0, label: 'Velocity spike', value: '4.8× baseline' },
-  { x: '66%', y: '9%', z: 96, delay: 1.4, label: 'Pass-through', value: '96.2%' },
-  { x: '70%', y: '72%', z: 54, delay: 2.6, label: 'Corridor', value: 'SG → HK → MT' },
+/* Chips live in the side gutters of the 560px frame: never over the sphere,
+   the corner labels or the bottom legend. The corridor chip hides on phones,
+   where the gutter is too narrow for it. */
+const chips: Array<{
+  x: string
+  y: string
+  side?: 'right'
+  bottom?: boolean
+  z: number
+  delay: number
+  label: string
+  value: string
+  hideOnMobile?: boolean
+}> = [
+  { x: '3%', y: '22%', z: 48, delay: 0, label: 'Velocity spike', value: '4.8× baseline' },
+  { x: '3%', y: '22%', side: 'right', z: 64, delay: 1.4, label: 'Pass-through', value: '96.2%' },
+  { x: '3%', y: '21%', side: 'right', bottom: true, z: 40, delay: 2.6, label: 'Corridor', value: 'SG → HK → MT', hideOnMobile: true },
 ]
 
 /**
@@ -82,31 +102,40 @@ export function OrbitalCore({ className }: { className?: string }) {
   return (
     <div aria-hidden className={cx('scene-3d pointer-events-none relative', className)}>
       <div className="scene-3d__stage">
-        <div className="orbit-ring orbit-ring--a">
-          <span className="orbit-node" />
-        </div>
-        <div className="orbit-ring orbit-ring--b">
-          <span className="orbit-node" />
-        </div>
-        <div className="orbit-ring orbit-ring--c">
-          <span className="orbit-node" />
-        </div>
-
-        <div className="core-sphere">
-          <span className="core-grid" />
-          <span className="core-scan" />
-        </div>
-
-        {chips.map((chip) => (
-          <div
-            key={chip.label}
-            className="float-chip rounded-[9px] border border-line-strong bg-ink/85 px-2.5 py-1.5 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.9)] backdrop-blur"
-            style={{ '--chip-x': chip.x, '--chip-y': chip.y, '--chip-z': `${chip.z}px`, '--chip-delay': `${chip.delay}s` } as CSSProperties}
-          >
-            <p className="font-mono text-[8px] uppercase tracking-[0.14em] text-faint">{chip.label}</p>
-            <p className="mt-0.5 font-mono text-[10.5px] text-paper/90">{chip.value}</p>
+        <div className="scene-3d__frame">
+          <div className="orbit-ring orbit-ring--a">
+            <span className="orbit-node" />
           </div>
-        ))}
+          <div className="orbit-ring orbit-ring--b">
+            <span className="orbit-node" />
+          </div>
+          <div className="orbit-ring orbit-ring--c">
+            <span className="orbit-node" />
+          </div>
+
+          <div className="core-sphere">
+            <span className="core-grid" />
+            <span className="core-scan" />
+          </div>
+
+          {chips.map((chip) => (
+            <div
+              key={chip.label}
+              className={cx(
+                'float-chip rounded-[8px] border border-line-strong bg-ink/85 px-2 py-1 shadow-[0_18px_40px_-24px_rgb(0_0_0/0.9)] backdrop-blur sm:rounded-[9px] sm:px-2.5 sm:py-1.5',
+                chip.side === 'right' && 'float-chip--right',
+                chip.bottom && 'float-chip--bottom',
+                chip.hideOnMobile && 'hidden sm:block',
+              )}
+              style={{ '--chip-x': chip.x, '--chip-y': chip.y, '--chip-z': `${chip.z}px`, '--chip-delay': `${chip.delay}s` } as CSSProperties}
+            >
+              <p className="whitespace-nowrap font-mono text-[7px] uppercase tracking-[0.14em] text-faint sm:text-[8px]">
+                {chip.label}
+              </p>
+              <p className="mt-0.5 whitespace-nowrap font-mono text-[9.5px] text-paper/90 sm:text-[10.5px]">{chip.value}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )
