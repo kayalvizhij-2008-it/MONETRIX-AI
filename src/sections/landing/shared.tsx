@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 
 import { Reveal } from '../../components/Reveal'
-import { Tilt3D } from '../../components/Scene3D'
 import { cx } from '../../lib/cx'
 
 export function Section({
@@ -67,9 +66,7 @@ export function BentoCard({
         className,
       )}
     >
-      <Tilt3D max={interactive ? 3.5 : 0} glare={interactive} radius={14} className="h-full">
-        {children}
-      </Tilt3D>
+      {children}
     </div>
   )
 }

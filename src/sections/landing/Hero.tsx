@@ -1,7 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowRight, ArrowUpRight, Fingerprint, ScanLine, ShieldCheck } from 'lucide-react'
 
-import { OrbitalCore, Tilt3D } from '../../components/Scene3D'
 import { Button } from '../../components/ui/Button'
 
 const capabilityStats = [
@@ -10,6 +9,104 @@ const capabilityStats = [
   { value: '4 hops', label: 'Layering chain detection' },
   { value: '100%', label: 'Hash-verified actions' },
 ]
+
+const signalNodes = [
+  { id: 'origin', x: 44, y: 150, r: 6.5, color: '#A78BFA', label: 'Horizon Bank', sub: 'Origin · SG', lx: 4, ly: 104, sy: 116, anchor: 'start' },
+  { id: 'mule-a', x: 126, y: 84, r: 6.5, color: '#FF5C7A', label: 'Mule 01', sub: '42,000', lx: 126, ly: 44, sy: 56, anchor: 'middle' },
+  { id: 'mule-b', x: 132, y: 216, r: 6.5, color: '#FF5C7A', label: 'Mule 02', sub: '31,500', lx: 132, ly: 246, sy: 258, anchor: 'middle' },
+  { id: 'hub', x: 222, y: 150, r: 11, color: '#FF5C7A', label: 'Mule hub', sub: 'risk 94', lx: 222, ly: 122, sy: 110, anchor: 'middle' },
+  { id: 'vasp', x: 312, y: 84, r: 6.5, color: '#3DDCFF', label: 'Nexa Exchange', sub: 'VASP', lx: 312, ly: 44, sy: 56, anchor: 'middle' },
+  { id: 'bank', x: 312, y: 216, r: 6.5, color: '#A78BFA', label: 'Corridor bank', sub: 'HK', lx: 312, ly: 246, sy: 258, anchor: 'middle' },
+  { id: 'exit', x: 392, y: 150, r: 8, color: '#D7FF5F', label: 'Exit account', sub: 'High value', lx: 410, ly: 144, sy: 156, anchor: 'start' },
+] as const
+
+const signalEdges = [
+  { x1: 44, y1: 150, x2: 126, y2: 84, stroke: '#A78BFA', opacity: 0.3 },
+  { x1: 44, y1: 150, x2: 132, y2: 216, stroke: '#A78BFA', opacity: 0.3 },
+  { x1: 126, y1: 84, x2: 222, y2: 150, stroke: '#FF5C7A', opacity: 0.38, dash: '3 4' },
+  { x1: 132, y1: 216, x2: 222, y2: 150, stroke: '#FF5C7A', opacity: 0.38, dash: '3 4' },
+  { x1: 222, y1: 150, x2: 312, y2: 84, stroke: '#3DDCFF', opacity: 0.4 },
+  { x1: 222, y1: 150, x2: 312, y2: 216, stroke: '#3DDCFF', opacity: 0.4 },
+  { x1: 312, y1: 84, x2: 392, y2: 150, stroke: '#D7FF5F', opacity: 0.4 },
+  { x1: 312, y1: 216, x2: 392, y2: 150, stroke: '#D7FF5F', opacity: 0.4 },
+]
+
+const signalFlows = [
+  { x: 302, y: 115, text: '65,000' },
+  { x: 302, y: 190, text: '22,400' },
+]
+
+/** Flat, static picture of one traced chain. No motion, no depth. */
+function SignalMap() {
+  return (
+    <svg
+      viewBox="0 0 500 300"
+      preserveAspectRatio="xMidYMid meet"
+      className="absolute inset-x-0 bottom-[96px] top-[54px] w-full sm:inset-0 sm:h-full"
+      role="img"
+      aria-label="Static signal graph: funds move from Horizon Bank through two mule accounts into a mule hub, then out through Nexa Exchange and a corridor bank to an exit account."
+    >
+      <defs>
+        <pattern id="hero-signal-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r="0.8" fill="rgb(245 244 255 / 0.07)" />
+        </pattern>
+      </defs>
+      <rect width="500" height="300" fill="url(#hero-signal-grid)" />
+
+      {signalEdges.map((edge, index) => (
+        <line
+          key={index}
+          x1={edge.x1}
+          y1={edge.y1}
+          x2={edge.x2}
+          y2={edge.y2}
+          stroke={edge.stroke}
+          strokeOpacity={edge.opacity}
+          strokeWidth="1.1"
+          strokeDasharray={edge.dash}
+        />
+      ))}
+
+      {signalFlows.map((flow) => (
+        <text
+          key={flow.text}
+          x={flow.x}
+          y={flow.y}
+          textAnchor="middle"
+          fontSize="9.5"
+          fill="#8C8CA6"
+          fontFamily="'JetBrains Mono', monospace"
+        >
+          {flow.text}
+        </text>
+      ))}
+
+      <circle cx={222} cy={150} r={25} fill="none" stroke="#FF5C7A" strokeOpacity="0.28" strokeWidth="1" strokeDasharray="3 5" />
+
+      {signalNodes.map((node) => (
+        <g key={node.id}>
+          <circle cx={node.x} cy={node.y} r={node.r + 8} fill={node.color} opacity="0.12" />
+          <circle cx={node.x} cy={node.y} r={node.r} fill="#0D0C18" stroke={node.color} strokeWidth="1.4" />
+          <circle cx={node.x} cy={node.y} r={node.r * 0.4} fill={node.color} />
+          <text
+            x={node.lx}
+            y={node.ly}
+            textAnchor={node.anchor}
+            fontSize="11.5"
+            fill="#F5F4FF"
+            fillOpacity="0.92"
+            fontFamily="'JetBrains Mono', monospace"
+          >
+            {node.label}
+          </text>
+          <text x={node.lx} y={node.sy} textAnchor={node.anchor} fontSize="9.5" fill="#8C8CA6" fontFamily="'JetBrains Mono', monospace">
+            {node.sub}
+          </text>
+        </g>
+      ))}
+    </svg>
+  )
+}
 
 export function Hero() {
   const reduce = useReducedMotion()
@@ -81,13 +178,7 @@ export function Hero() {
             </motion.div>
           </div>
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
-          >
-            <Tilt3D max={5} radius={26} className="relative">
+          <motion.div {...rise(0.15)} className="relative">
             <div className="relative overflow-hidden rounded-[26px] border border-line-strong bg-[radial-gradient(ellipse_at_50%_30%,#171238_0%,#07070D_70%)] shadow-[0_60px_140px_-60px_rgb(0_0_0/1)]">
               <div className="flex items-center justify-between border-b border-line px-4 py-3">
                 <div className="flex items-center gap-2">
@@ -98,11 +189,7 @@ export function Hero() {
               </div>
 
               <div className="relative h-[360px] sm:h-[420px] lg:h-[452px]">
-                <OrbitalCore className="absolute inset-0 h-full w-full" />
-                <p className="sr-only">
-                  A rotating three-dimensional signal core: orbital rings carrying transaction nodes around a glowing
-                  network sphere, with risk drivers floating at different depths.
-                </p>
+                <SignalMap />
 
                 <div className="pointer-events-none absolute left-4 top-4">
                   <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-faint">Cross-border corridor</p>
@@ -119,6 +206,9 @@ export function Hero() {
                     <div className="flex items-center gap-3 text-[9.5px] text-mute">
                       <span className="inline-flex items-center gap-1.5">
                         <span aria-hidden className="size-1.5 rounded-full bg-emerald-bright" /> Transaction node
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span aria-hidden className="size-1.5 rounded-full bg-cyan" /> VASP
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <span aria-hidden className="size-1.5 rounded-full bg-gold" /> High-value exit
@@ -147,8 +237,6 @@ export function Hero() {
                 ))}
               </div>
             </div>
-            </Tilt3D>
-
           </motion.div>
         </div>
 

@@ -40,7 +40,7 @@ confirmed finding explicit.
 
 | Route | Screen |
 |---|---|
-| `/` | Landing page — interactive 3D signal graph hero, capabilities, workflow, investigation preview, security model |
+| `/` | Landing page — flat signal graph hero, capabilities, workflow, investigation preview, security model |
 | `/app` | Command centre — KPIs, transaction activity, fraud trends, risk distribution, geographic risk, alerts, case activity |
 | `/app/transactions` | Transaction Intelligence — search, advanced filters, sorting, detail drawer, trace graph, money-flow timeline |
 | `/app/mule-radar` | Mule Account Radar — behavioural scores, evidence-weighted drivers, relationship network |
@@ -73,11 +73,11 @@ A cohesive dark identity is defined once in `src/styles.css` as Tailwind v4 them
 | Rose | `#FF5C7A` | Critical risk and destructive intent |
 
 Typography: **Sora** for display, **Inter** for body, **JetBrains Mono** for financial
-figures and identifiers. Motion is layered: a CSS-3D orbital signal core (three rings
-turning on separate axes, a glowing sphere and depth-offset chips) plus pointer-driven
-3D tilt with a glare highlight on the hero panel and capability cards. Every 3D effect
-decays to a static frame under `prefers-reduced-motion`. All monetary values pass through
-`src/lib/format.ts` so currency, counts and percentages stay consistent.
+figures and identifiers. Layouts are flat — no rotation or tilt. A fixed canvas network
+background (`NetworkBackground`) draws drifting cyan nodes and links behind the content.
+The cursor connects to nearby nodes, and a glowing pulse travels a link every few
+seconds. Under `prefers-reduced-motion` it renders one static frame. All monetary values
+pass through `src/lib/format.ts` so currency, counts and percentages stay consistent.
 
 ## Technology stack
 
@@ -86,8 +86,8 @@ decays to a static frame under `prefers-reduced-motion`. All monetary values pas
 - **Motion** (Framer Motion) for transitions and micro-interactions
 - **Recharts** for accessible, themed data visualisation
 - **Lucide** icons
-- **Canvas 2D** projected 3D network for the hero and transaction graphs — no WebGL
-  bundle cost, reduced-motion aware
+- **Canvas 2D** network background behind the whole site — no WebGL bundle cost,
+  reduced-motion aware
 - **Hono** Worker for static hosting, SPA fallback and a health endpoint
 - **Freebuff Sites** (Cloudflare Workers) for hosting
 
@@ -256,7 +256,7 @@ src/
   components/ui/           button, badge, panel, field, modal, drawer, tabs,
                            toggle, toasts, skeletons, risk indicators
   components/charts/       themed Recharts wrappers
-  components/              brand, transaction graph, geo globe, 3D hero canvas
+  components/              brand, transaction graph, geo globe, network background
   sections/landing/        landing page sections
   pages/                   application screens
   worker/index.ts          SPA host + health endpoint

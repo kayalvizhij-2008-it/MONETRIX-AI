@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect } from 'react'
 import type { ComponentType, ReactNode } from 'react'
 
 import { ErrorBoundary } from './components/ErrorBoundary'
+import { NetworkBackground } from './components/NetworkBackground'
 import { AppShell } from './layout/AppShell'
 import { match, useLocation } from './lib/router'
 import { Home } from './pages/Home'
@@ -42,8 +43,9 @@ export function App() {
     document.title = title
   }, [path, route])
 
+  let content: ReactNode
   if (path === '/') {
-    return (
+    content = (
       <>
         <a
           href="#main"
@@ -54,19 +56,24 @@ export function App() {
         <Home />
       </>
     )
-  }
-
-  if (isApp) {
-    return (
+  } else if (isApp) {
+    content = (
       <AppShell>
         <ErrorBoundary>
           <Suspense fallback={<RouteFallback />}>{route ? route.render() : <NotFound inApp />}</Suspense>
         </ErrorBoundary>
       </AppShell>
     )
+  } else {
+    content = <NotFound />
   }
 
-  return <NotFound />
+  return (
+    <>
+      <NetworkBackground />
+      {content}
+    </>
+  )
 }
 
 function RouteFallback() {
